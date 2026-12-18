@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High Water Duel — outplay the Tidekeeper</title>
+<meta name="description" content="A two-hand card duel on four flooding lanes: chain neighbours, flush lanes, read the Tidekeeper's intent.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sea" aria-hidden="true"></div>
+<div id="table">
+  <header id="masthead">
+    <div>
+      <h1>High Water <span>Duel</span></h1>
+      <p id="tagline">Chain the lanes. Flush the flood. Outplay the Tidekeeper.</p>
+    </div>
+    <div id="round-box">
+      <span class="mini-label">Round</span>
+      <strong id="round-no">1</strong>
+      <span id="turn-flag">Your move</span>
+    </div>
+  </header>
+
+  <section id="keeper-row" aria-label="Opponent">
+    <div class="fighter keeper">
+      <div class="fighter-head">
+        <span class="avatar" aria-hidden="true">♆</span>
+        <div>
+          <h2>The Tidekeeper</h2>
+          <p id="keeper-intent">Intent: watching the lanes…</p>
+        </div>
+        <div class="life">
+          <span class="mini-label">Life</span>
+          <strong id="keeper-life">30</strong>
+          <span class="shield" id="keeper-shield"></span>
+        </div>
+      </div>
+      <div class="life-bar"><i id="keeper-bar"></i></div>
+      <div id="keeper-hand" class="hand foe-hand" aria-label="Tidekeeper hand, face up"></div>
+    </div>
+  </section>
+
+  <section id="lanes-wrap" aria-label="Four tide lanes">
+    <div id="flood-rail" aria-label="Flood meter">
+      <span>FLOOD</span>
+      <div id="flood-track"><i id="flood-fill"></i></div>
+      <span id="flood-note">surge at 8</span>
+    </div>
+    <div id="lanes"></div>
+    <p id="banner" aria-live="polite">Pick a card, then a glowing lane.</p>
+  </section>
+
+  <section id="player-row" aria-label="Player">
+    <div class="fighter you">
+      <div class="fighter-head">
+        <span class="avatar you-avatar" aria-hidden="true">⚓</span>
+        <div>
+          <h2>You, the Ferryman</h2>
+          <p id="player-note">Neighbour, equal, or A↔K wrap fits a lane.</p>
+        </div>
+        <div class="life">
+          <span class="mini-label">Life</span>
+          <strong id="player-life">30</strong>
+          <span class="shield" id="player-shield"></span>
+        </div>
+      </div>
+      <div class="life-bar player-bar"><i id="player-bar"></i></div>
+      <div id="player-hand" class="hand" aria-label="Your hand"></div>
+      <div id="controls">
+        <button id="btn-discard" type="button">Discard selected · draw (Space)</button>
+        <button id="btn-sound" type="button">Sound: on (M)</button>
+        <button id="btn-restart" type="button">Restart (Enter)</button>
+      </div>
+      <p id="keys">Keys <b>1–5</b> select a card · <b>Q W E R</b> play it on a lane · <b>Space</b> discard · mouse works too</p>
+    </div>
+  </section>
+
+  <section id="rules">
+    <h2>How the duel works</h2>
+    <ul>
+      <li><b>Fit the lane:</b> your card must sit one rank above, one below, or equal to the lane's top card (A wraps to K). Aces are wild.</li>
+      <li><b>Damage:</b> every play hits for 1, plus 2 on a suit match. Kings hit for +3. Queens mend you for 2, Jacks draw you a card, an equal rank raises a 3-point shield.</li>
+      <li><b>Flush:</b> grow a lane to 5 cards and it bursts for 6 damage, then reseeds with a fresh card.</li>
+      <li><b>Read the Keeper:</b> its hand is face up and its intent is announced — block the lane it wants, or flush first.</li>
+      <li><b>The flood</b> rises every round; at 8 it surges and both duelists take 3. First to 0 life loses.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="veil" id="veil-title">
+  <div class="card-panel title-panel" role="dialog" aria-modal="true" aria-labelledby="title-name">
+    <p class="eyebrow">A card duel on a drowning table</p>
+    <h2 id="title-name">🌊 High Water Duel</h2>
+    <p class="lede">You and the Tidekeeper share four lanes. Chain neighbouring ranks, flush a lane at five cards, and read its face-up hand before it reads yours.</p>
+    <div class="title-cards" aria-hidden="true">
+      <span class="demo-card red">Q<small>♥ mends 2</small></span>
+      <span class="demo-card black">K<small>♠ hits +3</small></span>
+      <span class="demo-card red">A<small>♦ wild</small></span>
+      <span class="demo-card black">J<small>♣ draws</small></span>
+    </div>
+    <button class="big-btn" id="btn-start" type="button">Start the duel</button>
+    <p class="fine">30 life each · 5 cards each · keyboard and mouse · plays offline</p>
+  </div>
+</div>
+
+<div class="veil" id="veil-end" hidden>
+  <div class="card-panel" role="dialog" aria-modal="true" aria-labelledby="end-name">
+    <h2 id="end-name">Victory</h2>
+    <p class="end-score" id="end-score"></p>
+    <p id="end-words"></p>
+    <p class="end-stats" id="end-stats"></p>
+    <button class="big-btn" id="btn-again" type="button">Duel again (Enter)</button>
+  </div>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
